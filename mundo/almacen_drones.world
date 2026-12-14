@@ -1,0 +1,834 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="almacen_drones">
+    <scene>
+      <shadows>false</shadows>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.75 0.8 0.9 1</background>
+      <grid>false</grid>
+    </scene>
+    <gui>
+      <camera name="user_camera">
+        <pose>1.0 -11.5 16.0 0 0.92 1.13</pose>
+      </camera>
+    </gui>
+    <!-- /set_entity_state: la misión mueve el dron; /spawn_entity y /delete_entity los carga gazebo_ros -->
+    <plugin name="estado" filename="libgazebo_ros_state.so">
+      <ros><namespace>/</namespace></ros>
+      <update_rate>1.0</update_rate>
+    </plugin>
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+    <light name="sol" type="directional">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+    <model name="suelo">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pared_norte">
+      <static>true</static>
+      <pose>6.000 3.050 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>16.200 0.100 1.200</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>16.200 0.100 1.200</size></box></geometry><material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pared_sur">
+      <static>true</static>
+      <pose>6.000 -3.050 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>16.200 0.100 1.200</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>16.200 0.100 1.200</size></box></geometry><material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pared_oeste">
+      <static>true</static>
+      <pose>-2.050 0.000 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.100 6.000 1.200</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.100 6.000 1.200</size></box></geometry><material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pared_este">
+      <static>true</static>
+      <pose>14.050 0.000 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.100 6.000 1.200</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.100 6.000 1.200</size></box></geometry><material><ambient>0.85 0.85 0.8 1</ambient><diffuse>0.85 0.85 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n0">
+      <static>true</static>
+      <pose>1.600 1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n0_bulto_0_0">
+      <static>true</static>
+      <pose>1.000 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n0_bulto_0_1">
+      <static>true</static>
+      <pose>1.000 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n0_bulto_1_0">
+      <static>true</static>
+      <pose>1.600 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n0_bulto_1_1">
+      <static>true</static>
+      <pose>1.600 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n0_bulto_2_0">
+      <static>true</static>
+      <pose>2.200 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n0_bulto_2_1">
+      <static>true</static>
+      <pose>2.200 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s0">
+      <static>true</static>
+      <pose>1.600 -1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s0_bulto_0_0">
+      <static>true</static>
+      <pose>1.000 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s0_bulto_0_1">
+      <static>true</static>
+      <pose>1.000 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s0_bulto_1_0">
+      <static>true</static>
+      <pose>1.600 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s0_bulto_1_1">
+      <static>true</static>
+      <pose>1.600 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s0_bulto_2_0">
+      <static>true</static>
+      <pose>2.200 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s0_bulto_2_1">
+      <static>true</static>
+      <pose>2.200 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n1">
+      <static>true</static>
+      <pose>3.800 1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n1_bulto_0_0">
+      <static>true</static>
+      <pose>3.200 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n1_bulto_0_1">
+      <static>true</static>
+      <pose>3.200 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n1_bulto_1_0">
+      <static>true</static>
+      <pose>3.800 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n1_bulto_1_1">
+      <static>true</static>
+      <pose>3.800 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n1_bulto_2_0">
+      <static>true</static>
+      <pose>4.400 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n1_bulto_2_1">
+      <static>true</static>
+      <pose>4.400 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s1">
+      <static>true</static>
+      <pose>3.800 -1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s1_bulto_0_0">
+      <static>true</static>
+      <pose>3.200 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s1_bulto_0_1">
+      <static>true</static>
+      <pose>3.200 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s1_bulto_1_0">
+      <static>true</static>
+      <pose>3.800 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s1_bulto_1_1">
+      <static>true</static>
+      <pose>3.800 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s1_bulto_2_0">
+      <static>true</static>
+      <pose>4.400 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s1_bulto_2_1">
+      <static>true</static>
+      <pose>4.400 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n2">
+      <static>true</static>
+      <pose>6.000 1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n2_bulto_0_0">
+      <static>true</static>
+      <pose>5.400 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n2_bulto_0_1">
+      <static>true</static>
+      <pose>5.400 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n2_bulto_1_0">
+      <static>true</static>
+      <pose>6.000 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n2_bulto_1_1">
+      <static>true</static>
+      <pose>6.000 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n2_bulto_2_0">
+      <static>true</static>
+      <pose>6.600 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n2_bulto_2_1">
+      <static>true</static>
+      <pose>6.600 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s2">
+      <static>true</static>
+      <pose>6.000 -1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s2_bulto_0_0">
+      <static>true</static>
+      <pose>5.400 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s2_bulto_0_1">
+      <static>true</static>
+      <pose>5.400 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s2_bulto_1_0">
+      <static>true</static>
+      <pose>6.000 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s2_bulto_1_1">
+      <static>true</static>
+      <pose>6.000 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s2_bulto_2_0">
+      <static>true</static>
+      <pose>6.600 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s2_bulto_2_1">
+      <static>true</static>
+      <pose>6.600 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n3">
+      <static>true</static>
+      <pose>8.200 1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n3_bulto_0_0">
+      <static>true</static>
+      <pose>7.600 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n3_bulto_0_1">
+      <static>true</static>
+      <pose>7.600 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n3_bulto_1_0">
+      <static>true</static>
+      <pose>8.200 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n3_bulto_1_1">
+      <static>true</static>
+      <pose>8.200 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n3_bulto_2_0">
+      <static>true</static>
+      <pose>8.800 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n3_bulto_2_1">
+      <static>true</static>
+      <pose>8.800 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s3">
+      <static>true</static>
+      <pose>8.200 -1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s3_bulto_0_0">
+      <static>true</static>
+      <pose>7.600 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s3_bulto_0_1">
+      <static>true</static>
+      <pose>7.600 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s3_bulto_1_0">
+      <static>true</static>
+      <pose>8.200 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s3_bulto_1_1">
+      <static>true</static>
+      <pose>8.200 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s3_bulto_2_0">
+      <static>true</static>
+      <pose>8.800 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s3_bulto_2_1">
+      <static>true</static>
+      <pose>8.800 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n4">
+      <static>true</static>
+      <pose>10.400 1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n4_bulto_0_0">
+      <static>true</static>
+      <pose>9.800 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n4_bulto_0_1">
+      <static>true</static>
+      <pose>9.800 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n4_bulto_1_0">
+      <static>true</static>
+      <pose>10.400 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n4_bulto_1_1">
+      <static>true</static>
+      <pose>10.400 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n4_bulto_2_0">
+      <static>true</static>
+      <pose>11.000 1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_n4_bulto_2_1">
+      <static>true</static>
+      <pose>11.000 1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s4">
+      <static>true</static>
+      <pose>10.400 -1.350 0.900 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.000 0.500 1.800</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.000 0.500 1.800</size></box></geometry><material><ambient>0.25 0.35 0.6 1</ambient><diffuse>0.25 0.35 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s4_bulto_0_0">
+      <static>true</static>
+      <pose>9.800 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s4_bulto_0_1">
+      <static>true</static>
+      <pose>9.800 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s4_bulto_1_0">
+      <static>true</static>
+      <pose>10.400 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s4_bulto_1_1">
+      <static>true</static>
+      <pose>10.400 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s4_bulto_2_0">
+      <static>true</static>
+      <pose>11.000 -1.350 0.625 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="estanteria_s4_bulto_2_1">
+      <static>true</static>
+      <pose>11.000 -1.350 1.225 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.450 0.400 0.350</size></box></geometry><material><ambient>0.72 0.55 0.33 1</ambient><diffuse>0.72 0.55 0.33 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_1">
+      <static>true</static>
+      <pose>1.600 1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_1">
+      <static>true</static>
+      <pose>1.600 1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_2">
+      <static>true</static>
+      <pose>1.600 -1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_2">
+      <static>true</static>
+      <pose>1.600 -1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_3">
+      <static>true</static>
+      <pose>3.800 1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_3">
+      <static>true</static>
+      <pose>3.800 1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_4">
+      <static>true</static>
+      <pose>3.800 -1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_4">
+      <static>true</static>
+      <pose>3.800 -1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_5">
+      <static>true</static>
+      <pose>6.000 1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_5">
+      <static>true</static>
+      <pose>6.000 1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_6">
+      <static>true</static>
+      <pose>6.000 -1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_6">
+      <static>true</static>
+      <pose>6.000 -1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_7">
+      <static>true</static>
+      <pose>8.200 1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_7">
+      <static>true</static>
+      <pose>8.200 1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_8">
+      <static>true</static>
+      <pose>8.200 -1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_8">
+      <static>true</static>
+      <pose>8.200 -1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_9">
+      <static>true</static>
+      <pose>10.400 1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_9">
+      <static>true</static>
+      <pose>10.400 1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="etiqueta_10">
+      <static>true</static>
+      <pose>10.400 -1.084 1.300 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.400 0.030 0.300</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="marca_10">
+      <static>true</static>
+      <pose>10.400 -1.350 1.810 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.600 0.420 0.020</size></box></geometry><material><ambient>0.82 0.82 0.82 1</ambient><diffuse>0.82 0.82 0.82 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="franja_n">
+      <static>true</static>
+      <pose>6.000 1.050 0.001 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>12.000 0.060 0.002</size></box></geometry><material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="franja_s">
+      <static>true</static>
+      <pose>6.000 -1.050 0.001 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>12.000 0.060 0.002</size></box></geometry><material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="base_marco">
+      <static>true</static>
+      <pose>-1.200 0.000 0.020 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>1.000 1.000 0.040</size></box></geometry><material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="base_carga">
+      <static>true</static>
+      <pose>-1.200 0.000 0.040 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.800 0.800 0.080</size></box></geometry><material><ambient>0.1 0.3 0.8 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dron">
+      <pose>-1.20 0.00 0.25 0 0 0</pose>
+      <link name="link">
+        <gravity>false</gravity>
+        <inertial><mass>1.0</mass></inertial>
+        <visual name="v">
+          <geometry><mesh><uri>model://sjtu_drone/quadrotor_4.dae</uri><scale>2.2 2.2 2.2</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
